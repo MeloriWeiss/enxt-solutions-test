@@ -1,0 +1,72 @@
+<div class="table-container">
+  @if (isLoadingResults()) {
+    <div class="spinner-overlay">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+
+  <table mat-table [dataSource]="data()" class="example-table"
+         matSort matSortActive="created" matSortDisableClear matSortDirection="desc"
+         cdkDropList
+         [cdkDropListConnectedTo]="['agents-table-saved']"
+         [cdkDropListData]="data()"
+         multiTemplateDataRows
+         cdkDropListSortingDisabled
+  >
+
+    <ng-container matColumnDef="prefix">
+      <th mat-header-cell *matHeaderCellDef>Prefix</th>
+      <td mat-cell *matCellDef="let row">{{ row.fWB_Details.AWB_Prefix }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="serialNr">
+      <th mat-header-cell *matHeaderCellDef>Serial Nr</th>
+      <td mat-cell *matCellDef="let row">{{ row.fWB_Details.AWB_Serial }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="origin">
+      <th mat-header-cell *matHeaderCellDef>Origin</th>
+      <td mat-cell *matCellDef="let row">{{ row.fWB_Details.AWB_Origin }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="destination">
+      <th mat-header-cell *matHeaderCellDef>Destination</th>
+      <td mat-cell *matCellDef="let row">{{ row.fWB_Details.AWB_Destination }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actualWeight">
+      <th mat-header-cell *matHeaderCellDef>Actual Weight</th>
+      <td mat-cell *matCellDef="let row">{{ row.fWB_Details.Weight_Actual }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="unit">
+      <th mat-header-cell *matHeaderCellDef>Unit</th>
+      <td mat-cell *matCellDef="let row">{{ row.fWB_Details.AWBID }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="expandedDetail">
+      <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length">
+        <se-agents-table-row [row]="row"></se-agents-table-row>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+        cdkDrag
+        [cdkDragData]="row"
+        (click)="toggleIsOpened(row)"
+    >
+      <div class="drag-card-preview" *cdkDragPreview>
+        <div>{{ row.fWB_Details.AWB_Serial }}</div>
+        <div>{{ row.fWB_Details.AWB_Origin }}</div>
+      </div>
+      <ng-template cdkDragPlaceholder></ng-template>
+    </tr>
+    <tr mat-row
+        *matRowDef="let row; columns: ['expandedDetail'];"
+        class="detail-row" [class.hidden]="!row.expanded">
+    </tr>
+  </table>
+</div>
+
+<mat-paginator [length]="totalRecords()" [pageSizeOptions]="[10, 30, 50]" showFirstLastButtons></mat-paginator>

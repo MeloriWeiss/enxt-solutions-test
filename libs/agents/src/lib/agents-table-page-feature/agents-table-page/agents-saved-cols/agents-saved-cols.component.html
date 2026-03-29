@@ -1,0 +1,23 @@
+@let cards = data();
+
+<div
+  class="agents__saved-cards"
+  cdkDropList
+  id="agents-table-saved"
+  (cdkDropListDropped)="onDrop($event)"
+  [cdkDropListData]="cards"
+  cdkDropListOrientation="mixed"
+>
+  <div class="cards-container">
+    @for (card of cards; track card.fWB_Details.AWBID) {
+      <div class="saved-card" cdkDrag>
+        <span>Prefix: {{ card.fWB_Details.AWB_Prefix }}</span>
+        <span>Serial Nr: {{ card.fWB_Details.AWB_Serial }}</span>
+      </div>
+      <div class="drag-card-placeholder" *cdkDragPlaceholder>
+        <div>{{ card.fWB_Details.AWB_Serial }}</div>
+        <div>{{ card.fWB_Details.AWB_Origin }}</div>
+      </div>
+    }
+  </div>
+</div>

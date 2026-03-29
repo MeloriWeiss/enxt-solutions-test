@@ -1,0 +1,53 @@
+.agents__saved-cards {
+  height: 100%;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.saved-card {
+  height: min-content;
+  background-color: var(--gray-color);
+  border-radius: 12px;
+  color: var(--light-color);
+  padding: 15px 20px;
+  font-weight: bold;
+  box-shadow: 0 8px 25px var(--gray-color);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cdk-drag-placeholder {
+  background: var(--mat-badge-background-color);
+  border: 2px dashed var(--mat-badge-background-color);
+  border-radius: 12px;
+  transform: scale(0.9);
+
+  animation: pulse 1s infinite;
+}
+
+.drag-card-placeholder {
+  width: 140px;
+  height: 100px;
+  background-color: var(--gray-color);
+  border-radius: 12px;
+  color: var(--light-color);
+  padding: 12px;
+  font-weight: bold;
+  box-shadow: 0 8px 25px var(--gray-color);
+}
+
+@keyframes pulse {
+  from, to {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
